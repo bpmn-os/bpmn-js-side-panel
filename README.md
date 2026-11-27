@@ -72,6 +72,10 @@ panel module is registered, **do not** set its `parent` — the side panel attac
   whose absence would otherwise be unexplained, a properties panel during a simulation among them.
 - `setViewMode('tabbed' | 'columns')` and `getViewMode()` — show the tabs one at a time, or all of them
   side by side as columns. It may also be stated at construction with `viewMode`.
+- `setVisible(visible)` and `isVisible()` — show the panel, or hide it altogether, divider and slots
+  included, so that the canvas takes the whole width. Nothing is thrown away: the tabs keep their content
+  and the panel its width and view. The panel draws no control for this; the host does, and the package
+  exports `SIDE_PANEL_ICON`, Feather's `sidebar` mirrored, as the glyph for it.
 - `setTabLabel(id, label)` — rename a tab, which names it on its selector and on its column's resizer at
   once. A name that says how much a tab holds changes while a run does, and a host that could name a tab
   only as it added one could not say so.

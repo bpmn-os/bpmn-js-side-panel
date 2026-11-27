@@ -361,6 +361,30 @@ export default class SidePanel {
   }
 
   /**
+   * Show the panel, or hide it altogether.
+   *
+   * A hidden panel is not drawn at all, its divider and its slots included, so the canvas takes the whole
+   * width it leaves. Nothing is built or thrown away: the tabs keep their content and the panel its width
+   * and view, so showing it again brings back exactly what was hidden. The panel draws no control for this,
+   * the control being the host's, as the choice of view is.
+   *
+   * @param {boolean} visible
+   */
+  setVisible(visible) {
+    this._visible = !!visible;
+
+    if (this._parent) {
+      this._parent.style.display = this._visible ? '' : 'none';
+    }
+
+    this._resized();
+  }
+
+  isVisible() {
+    return this._visible !== false;
+  }
+
+  /**
    * Rename a tab, which names it in both views at once: on its selector and on its resizer.
    *
    * A name that says how much a tab holds — how many tokens are standing, how many issues were found —

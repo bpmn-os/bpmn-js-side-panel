@@ -11,6 +11,13 @@ export { default as createListEntry } from './ListEntry.js';
 export { default as createOrderedListEntry } from './OrderedListEntry.js';
 
 /**
+ * The glyph for showing and hiding the panel: Feather's `sidebar`, mirrored so that the bar stands on the
+ * right, where the panel does. The panel draws no control for this; a host places one and gives it this.
+ */
+export const SIDE_PANEL_ICON = '<svg viewBox="0 0 24 24">'
+  + '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>';
+
+/**
  * diagram-js module providing a resizable, tabbed side panel.
  *
  * Usage (bpmn-js):

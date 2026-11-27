@@ -299,3 +299,22 @@ test('a column with no width worth opening to opens to the default', () => {
   dblclick('narrow');
   assert.deepEqual([ open('narrow'), width('narrow') ], [ true, 21 ]);
 });
+
+test('a hidden panel is not drawn and keeps what it holds', () => {
+  const { document, sidePanel } = panel();
+
+  const a = sidePanel.addTab({ id: 'a', label: 'A' });
+  const host = document.getElementById('host');
+
+  assert.equal(sidePanel.isVisible(), true);
+
+  sidePanel.setVisible(false);
+  assert.equal(sidePanel.isVisible(), false);
+  assert.equal(host.style.display, 'none');
+  assert.ok(host.contains(a.body));
+
+  sidePanel.setVisible(true);
+  assert.equal(sidePanel.isVisible(), true);
+  assert.equal(host.style.display, '');
+  assert.ok(host.contains(a.body));
+});
